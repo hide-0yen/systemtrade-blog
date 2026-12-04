@@ -111,18 +111,23 @@ Firebase Hosting (Spark プラン・無料) + Cloudflare DNS。ドメイン `sys
 
 ### GitHub Actions ワークフロー
 
+GitHub が読むのはリポジトリ直下の `.github/workflows/` だけ（`nebulous-nova/.github/` に置いても実行されない）。
+
 | ファイル | トリガー | 内容 |
 |----------|----------|------|
-| `.github/workflows/deploy.yml` | `main` push | lint → format:check → build → Firebase deploy |
-| `.github/workflows/ci.yml` | PR | lint → format:check → build（デプロイなし） |
+| `.github/workflows/firebase-hosting-merge.yml` | `main` push | build → Firebase deploy（live）→ 変更記事の Indexing API リクエスト |
+| `.github/workflows/firebase-hosting-pull-request.yml` | PR | build → Firebase プレビューチャネルへ deploy |
 
-`deploy.yml` は `working-directory: nebulous-nova` で実行し、`FirebaseExtended/action-hosting-deploy@v0` で `dist/` を Firebase にデプロイする。
+どちらも `working-directory: nebulous-nova`・pnpm 10.11.1 で実行し、`FirebaseExtended/action-hosting-deploy@v0`（`entryPoint: ./nebulous-nova`）で `dist/` をデプロイする。lint / format:check は CI に入れていない。
 
 ### 必要な GitHub Secrets
 
 | Secret 名 | 用途 |
 |-----------|------|
-| `FIREBASE_SERVICE_ACCOUNT` | Firebase Hosting へのデプロイ権限（GCP サービスアカウント JSON） |
+| `FIREBASE_SERVICE_ACCOUNT_SYSTEMTRADE_C9D0B` | Firebase Hosting へのデプロイ権限（`github-action-1052094374@systemtrade-c9d0b` の鍵 JSON） |
+| `GSC_INDEXING_SERVICE_ACCOUNT` | Indexing API 用（失敗してもデプロイは止めない） |
+
+> 2026-03-31〜12-04 は、このシークレットに別プロジェクト（systemtrade-487101）の鍵が入っていたため、CI デプロイがすべて `Invalid JWT Signature` で失敗していた。デプロイが失敗したら、まずシークレットの `project_id` を疑う。
 
 ### Firebase 設定ファイル
 

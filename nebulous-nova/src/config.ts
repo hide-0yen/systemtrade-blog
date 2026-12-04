@@ -15,7 +15,7 @@ export const SITE = {
   editPost: {
     enabled: true,
     text: "Edit page",
-    url: "https://github.com/your-username/nebulous-nova/edit/main/", // 実際のGitHubリポジトリURLに変更
+    url: "https://github.com/hide-0yen/systemtrade-blog/edit/main/nebulous-nova/",
   },
   dynamicOgImage: true,
   dir: "ltr", // "rtl" | "auto"

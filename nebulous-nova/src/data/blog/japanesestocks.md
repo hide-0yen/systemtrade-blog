@@ -163,6 +163,8 @@ print(board["CurrentPrice"], board["BidPrice"], board["AskPrice"])
 
 一つのサービスにすべてを任せるのではなく、**開発フェーズに応じて組み合わせる**のが無料運用を長続きさせるコツだと感じています。
 
+J-Quants・Alpha Vantage・yfinance なども含めた料金と無料枠の比較は、[日本株の株価API比較](/posts/restapi/) にまとめています。
+
 ---
 
 ## まとめ

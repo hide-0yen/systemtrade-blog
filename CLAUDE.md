@@ -2,6 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Project Charter（2026-12-04 制定）
+
+1. **ゴール**: 検索経由の流入を最大化する
+2. **KPI**: GSC の週次クリック数・表示回数、新規記事のインデックス登録率（公開後14日以内）
+3. **最大リスク前提**: Google ペナルティからの回復は本物で、新規記事もインデックスされて表示が出る
+4. **撤退基準**: 公開再開から4週（4本）の時点で新規記事のインデックス登録が2本未満、または表示が0のままなら、新規公開を止めて既存記事のリライトに集中する
+5. **見直し日**: 2027-01-04（以降は毎月第1月曜）
+
+公開計画・トピック表: `.tmp/publish_plan.md`（週1本・火曜公開・`pubDatetime` を過去日付にしない・一度に複数本を公開しない）
+
 ## Overview
 
 システムトレードに関する個人ブログ「SystemTrade -45395-」のリポジトリ。AstroPaper テーマをベースにした Astro 製静的サイト。

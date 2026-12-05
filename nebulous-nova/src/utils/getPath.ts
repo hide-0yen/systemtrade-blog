@@ -34,3 +34,11 @@ export function getPath(
 
   return [basePath, ...pathSegments, slug].join("/");
 }
+
+/**
+ * Get link URL of a blog post (with trailing slash, matching canonical/sitemap
+ * and Firebase `trailingSlash: true`)
+ */
+export function getPostUrl(id: string, filePath: string | undefined) {
+  return `${getPath(id, filePath)}/`;
+}
